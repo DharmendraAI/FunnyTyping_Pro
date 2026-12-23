@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#38bdf8" />
+  <title>SpeedType Pro | 10-Mode Typing Tester with Funny Sound FX</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div class="header-top">
+        <h1>⚡ SpeedType Pro</h1>
+        <button id="install-btn" class="install-btn hidden" type="button">📲 Install App</button>
+      </div>
+      <p class="subtitle">10 Typing Modes • 100 Curated Texts • Funny &amp; Arcade Sound Effects</p>
+    </header>
+
+    <!-- Mode Switcher (10 Modes rendered by script.js) -->
+    <section class="modes-section" aria-label="Typing Modes">
+      <div id="modes-container" class="modes"></div>
+    </section>
+
+    <!-- Top Toolbar: Timer + Sound FX Selector + Paragraph Info + Best WPM -->
+    <div class="toolbar">
+      <div class="timer-options" role="group" aria-label="Timer Duration">
+        <span class="toolbar-label">Timer:</span>
+        <button class="time-btn" data-time="30">30s</button>
+        <button class="time-btn active" data-time="60">60s</button>
+        <button class="time-btn" data-time="120">120s</button>
+      </div>
+
+      <div class="sound-options" role="group" aria-label="Sound Effects">
+        <span class="toolbar-label">Sound:</span>
+        <select id="sound-select" class="sound-select" aria-label="Choose Sound Pack">
+          <option value="funny">🤡 Funny Cartoon</option>
+          <option value="mechanical">⌨️ Mechanical</option>
+          <option value="arcade">🎮 Retro 8-Bit</option>
+          <option value="mute">🔇 Mute</option>
+        </select>
+      </div>
+
+      <div class="meta-badges">
+        <span id="para-counter" class="badge">Text 1 / 10</span>
+        <span id="best-wpm-badge" class="badge best-badge">🏆 Best: 0 WPM</span>
+      </div>
+    </div>
+
+    <!-- Live Stats Bar -->
+    <div class="stats">
+      <div class="stat-box">
+        <span class="label">Time Left</span>
+        <span id="time" class="value">60s</span>
+      </div>
+      <div class="stat-box">
+        <span class="label">WPM</span>
+        <span id="wpm" class="value">0</span>
+      </div>
+      <div class="stat-box">
+        <span class="label">Accuracy</span>
+        <span id="accuracy" class="value">100%</span>
+      </div>
+      <div class="stat-box">
+        <span class="label">Mistakes</span>
+        <span id="mistakes" class="value">0</span>
+      </div>
+    </div>
+
+    <!-- Live Progress Bar -->
+    <div class="progress-track" aria-label="Typing Progress">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+
+    <!-- Typing Area -->
+    <div class="typing-box" id="typing-box">
+      <div id="quote-display" class="quote-display"></div>
+      <textarea
+        id="input-field"
+        class="input-field"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        placeholder="Click here or start typing..."
+        autofocus
+      ></textarea>
+    </div>
+
+    <p class="hint-text">Tip: Volume ON rakho! Har correct key par bubble-pop aur mistake par funny quack-womp sunne ko milega.</p>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button id="restart-btn" class="btn secondary-btn">↻ Retry Same Text</button>
+      <button id="next-btn" class="btn primary-btn">➜ Next Paragraph</button>
+    </div>
+
+    <!-- Result Modal -->
+    <div id="result-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+      <div class="modal-card">
+        <h2 id="result-title">🎉 Test Completed!</h2>
+        <p id="result-mode-info" class="modal-sub"></p>
+        <div class="result-grid">
+          <div class="result-item">
+            <span class="label">Net WPM</span>
+            <strong id="res-wpm">0</strong>
+          </div>
+          <div class="result-item">
+            <span class="label">Accuracy</span>
+            <strong id="res-acc">100%</strong>
+          </div>
+          <div class="result-item">
+            <span class="label">CPM</span>
+            <strong id="res-cpm">0</strong>
+          </div>
+          <div class="result-item">
+            <span class="label">Mistakes</span>
+            <strong id="res-mistakes">0</strong>
+          </div>
+        </div>
+        <p id="res-record-msg" class="record-msg"></p>
+        <div class="modal-actions">
+          <button id="modal-retry-btn" class="btn secondary-btn">↻ Retry</button>
+          <button id="modal-next-btn" class="btn primary-btn">➜ Next Text</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="app-footer">
+      <p>Built with HTML, CSS &amp; Vanilla JavaScript • <a href="https://github.com/DharmendraAI" target="_blank" rel="noopener">Dharmendra Kumar</a></p>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="sounds.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

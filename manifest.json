@@ -1,0 +1,25 @@
+{
+  "name": "SpeedType Pro \u2014 10-Mode Typing Tester",
+  "short_name": "SpeedType Pro",
+  "description": "10-mode typing speed & accuracy tester with 100 texts and funny Web Audio sound effects.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f172a",
+  "theme_color": "#38bdf8",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
